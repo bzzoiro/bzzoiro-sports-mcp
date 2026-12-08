@@ -116,26 +116,26 @@ Every tool is read-only (`readOnlyHint: true`): nothing you call changes data.
 |---|---|
 | `search_matches` | Find football matches by team, league, date range or status |
 | `get_match_detail` | Everything about one match in a single, larger response: lineups (confirmed or predicted), incidents, live stats (possession, shots, xG), od |
-| `get_match_h2h` | Head-to-head record and last 5 matches for each player in a tennis match |
+| `get_match_h2h` | Only the head-to-head history of the two teams in one match: total meetings, wins, draws and losses, goals, win rates and the list of recent |
 | `get_match_lineups` | Only the lineups of one match: confirmed starters and substitutes once announced, otherwise a predicted starting XI with a confidence score  |
 | `get_match_incidents` | Only the minute-by-minute timeline of one match: goals, yellow and red cards, substitutions, VAR decisions and penalties |
 | `get_match_shotmap` | Only the shots of one finished or in-play match, one row per shot: pitch coordinates, xG, body part, situation and outcome |
 | `get_live_scores` | Every football match in play right now: score, minute, incidents and live statistics |
-| `search_teams` | Search basketball teams by name |
+| `search_teams` | Search football teams by country or league |
 | `get_team_detail` | Get a team profile including current coach and the latest 20 social items (tweets + highlight videos) linked to the club |
 | `get_team_fixtures` | Get upcoming and recent matches for a team |
 | `get_team_squad` | Get all current players (squad) of a team, each with their availability (available / injured / doubtful / suspended), the reason and the exp |
 | `list_venues` | List football venues (stadiums/arenas) with city, country, capacity, and the team that plays home there |
 | `get_venue` | Get a venue (stadium) by ID with its home team |
-| `search_players` | Find a padel player by name, with the pairs they play in |
+| `search_players` | Search football players by name, team, nationality, or position |
 | `get_player_detail` | Get full player profile: bio, market value, current team, national team, transfers history, skill attributes (attacking/technical/tactical/d |
 | `get_player_market_value` | Market value history of a player in EUR: one point each time the value changed, oldest first (from December 2025, refreshed weekly) |
 | `get_player_stats` | Get per-match player statistics (goals, xG, assists, passes, tackles, rating, ai_points) plus bsd_rating, our own 3-10 match rating, with bs |
-| `list_leagues` | List active basketball leagues (NBA, EuroLeague, ACB, Lega A, BBL, Eurocup) |
-| `get_standings` | League standings table for a basketball league |
+| `list_leagues` | List all 34 football leagues with current season info |
+| `get_standings` | Get league standings: points, W/D/L, goals, xG, form, and the qualification or relegation zone each position sits in |
 | `get_season_projections` | Season projections for a league: 10,000 simulations of the rest of the season give each team's probability of finishing first (the title), o |
-| `get_predictions` | Upcoming basketball ELO predictions sorted by confidence |
-| `compare_odds` | Bookmaker odds across all books for a runner |
+| `get_predictions` | Pre-match forecasts for many matches at once, filterable by team, league, season and upcoming or past: home/draw/away, expected goals, over/ |
+| `compare_odds` | Every bookmaker's price for every market of ONE match, one row per bookmaker and outcome: decimal_odds, previous_decimal_odds, is_max_quote  |
 | `get_best_odds` | Only the single best decimal price per outcome across all bookmakers, for MANY upcoming matches at once, filterable by league and days ahead |
 | `list_bookmakers` | Reference list of the bookmakers we observe: slug, display name and country |
 | `get_polymarket_odds` | Prices from the Polymarket prediction market, not from bookmakers, for one match: 1X2, over/under, BTTS, half-time, handicaps and exact scor |
@@ -155,53 +155,53 @@ Every tool is read-only (`readOnlyHint: true`): nothing you call changes data.
 
 | Tool | What it does |
 |---|---|
-| `list_tournaments` | List padel tournaments |
-| `list_players` | List darts players sorted by ELO |
-| `search_players` | Find a padel player by name, with the pairs they play in |
-| `list_matches` | List padel matches |
-| `get_match` | One padel match with both pairs, their players, the set scores and, for matches still to be played, win probabilities and score probabilitie |
+| `list_tournaments` | List active tennis tournaments |
+| `list_players` | List tennis players |
+| `search_players` | Search tennis players by name fragment |
+| `list_matches` | List tennis matches by status and date window |
+| `get_match` | Get tennis match details by ID |
 | `get_match_h2h` | Head-to-head record and last 5 matches for each player in a tennis match |
 | `get_match_win_probability` | Live win probability for a tennis singles match: the current chance each player wins, fair (no-margin) decimal odds, and the timeline of how |
-| `get_predictions` | Upcoming basketball ELO predictions sorted by confidence |
-| `get_rankings` | Latest darts rankings (PDC, ProTour, etc.) |
+| `get_predictions` | List tennis match predictions for upcoming matches |
+| `get_rankings` | Latest ATP or WTA rankings |
 
 ### CS2
 
 | Tool | What it does |
 |---|---|
-| `list_tournaments` | List padel tournaments |
-| `list_teams` | List basketball teams sorted by ELO |
-| `search_teams` | Search basketball teams by name |
-| `search_players` | Find a padel player by name, with the pairs they play in |
-| `list_matches` | List padel matches |
-| `get_match` | One padel match with both pairs, their players, the set scores and, for matches still to be played, win probabilities and score probabilitie |
-| `get_predictions` | Upcoming basketball ELO predictions sorted by confidence |
+| `list_tournaments` | List active CS2 tournaments (ESL Pro League, BLAST, IEM, etc.) |
+| `list_teams` | List CS2 teams |
+| `search_teams` | Search CS2 teams by name fragment |
+| `search_players` | Search CS2 players by nickname |
+| `list_matches` | List CS2 matches by status and date window |
+| `get_match` | Get CS2 match details by ID, with each side's ELO going into the match |
+| `get_predictions` | List CS2 match predictions for upcoming matches |
 | `get_team` | Get CS2 team profile: ELO rating, win rate, recent form (W/L), map pool winrates, and round winrate stats |
-| `get_player` | Basketball player detail with season averages (ppg/rpg/apg, etc.) |
+| `get_player` | Get CS2 player profile with career averages: KD, damage, headshot %, opening kills, AWP usage, clutch rounds |
 | `get_tournament` | Get CS2 tournament detail with live, upcoming, and recent results |
 
 ### Darts
 
 | Tool | What it does |
 |---|---|
-| `list_tournaments` | List padel tournaments |
+| `list_tournaments` | List active darts tournaments |
 | `list_players` | List darts players sorted by ELO |
-| `search_players` | Find a padel player by name, with the pairs they play in |
-| `list_matches` | List padel matches |
-| `get_match` | One padel match with both pairs, their players, the set scores and, for matches still to be played, win probabilities and score probabilitie |
-| `get_predictions` | Upcoming basketball ELO predictions sorted by confidence |
+| `search_players` | Search darts players by name |
+| `list_matches` | List darts matches by status and date |
+| `get_match` | Darts match details by ID |
+| `get_predictions` | Upcoming darts match predictions |
 | `get_rankings` | Latest darts rankings (PDC, ProTour, etc.) |
 
 ### Hockey
 
 | Tool | What it does |
 |---|---|
-| `list_leagues` | List active basketball leagues (NBA, EuroLeague, ACB, Lega A, BBL, Eurocup) |
-| `list_teams` | List basketball teams sorted by ELO |
-| `search_teams` | Search basketball teams by name |
-| `list_matches` | List padel matches |
-| `get_match` | One padel match with both pairs, their players, the set scores and, for matches still to be played, win probabilities and score probabilitie |
-| `get_predictions` | Upcoming basketball ELO predictions sorted by confidence |
+| `list_leagues` | List active hockey leagues (NHL, KHL, SHL, etc.) |
+| `list_teams` | List hockey teams sorted by ELO |
+| `search_teams` | Search hockey teams by name |
+| `list_matches` | List hockey matches by status and date |
+| `get_match` | Hockey match details by ID |
+| `get_predictions` | Upcoming hockey match predictions |
 
 ### Basketball
 
@@ -213,7 +213,7 @@ Every tool is read-only (`readOnlyHint: true`): nothing you call changes data.
 | `list_events` | List basketball events by status and date window |
 | `get_event` | Basketball event details (incl |
 | `get_predictions` | Upcoming basketball ELO predictions sorted by confidence |
-| `search_players` | Find a padel player by name, with the pairs they play in |
+| `search_players` | Search basketball players by name |
 | `get_player` | Basketball player detail with season averages (ppg/rpg/apg, etc.) |
 | `get_box_score` | Per-player box score for a finished basketball event |
 | `get_team_stats` | Team-level scoring/rebound/lead breakdown for a finished basketball event |
