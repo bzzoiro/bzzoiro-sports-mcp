@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bzzoiro/bzzoiro-sports-mcp",
+  "title": "Bzzoiro Sports Data",
+  "description": "Football data for AI: scores, lineups, xG, player stats, standings, predictions and bookmaker odds",
+  "repository": {
+    "url": "https://github.com/bzzoiro/bzzoiro-sports-mcp",
+    "source": "github",
+    "id": "1487956209"
+  },
+  "websiteUrl": "https://sports.bzzoiro.com/docs/mcp/",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sports.bzzoiro.com/mcp"
+    }
+  ]
+}
