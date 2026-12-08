@@ -6,7 +6,7 @@
       {
         "name": "search_matches",
         "title": "Search matches",
-        "description": "Search football matches by team, league, date range, or status. Returns matches with scores, odds, and basic info.",
+        "description": "Find football matches by team, league, date range or status. Returns one row per match with score, kickoff, status and basic odds, including the event id other match tools take.",
         "annotations": {
           "title": "Search matches",
           "readOnlyHint": true,
@@ -47,7 +47,7 @@
       {
         "name": "get_match_detail",
         "title": "Get match detail",
-        "description": "Get full details for one match: lineups (confirmed or predicted), incidents (goals/cards/subs), live stats (possession, shots, xG), odds, predictions, head-to-head, team form, AI-generated match preview (Twitter-style writeup with form/H2H/lineup/picks summary, available for fixtures in the next 24h), and a social feed of up to 20 recent tweets + highlight videos linked to the fixture.",
+        "description": "Everything about one match in a single, larger response: lineups (confirmed or predicted), incidents, live stats (possession, shots, xG), odds summary, prediction, head-to-head summary, team form, a short AI preview (fixtures in the next 24h) and up to 20 linked social posts and highlight videos. Built for a full overview; the single-topic match tools return one of these parts on its own, with less data.",
         "annotations": {
           "title": "Get match detail",
           "readOnlyHint": true,
@@ -71,7 +71,7 @@
       {
         "name": "get_match_h2h",
         "title": "Get match H2H",
-        "description": "Get head-to-head record between the two teams in a match: total meetings, wins/draws, goals, win rates, and a list of recent results. Returns zeros if no history is indexed.",
+        "description": "Only the head-to-head history of the two teams in one match: total meetings, wins, draws and losses, goals, win rates and the list of recent results. Returns zeros when no history is indexed.",
         "annotations": {
           "title": "Get match H2H",
           "readOnlyHint": true,
@@ -95,7 +95,7 @@
       {
         "name": "get_match_lineups",
         "title": "Get match lineups",
-        "description": "Get lineups for a match. Confirmed starters + substitutes if available, otherwise AI-predicted starting XI with confidence scores.",
+        "description": "Only the lineups of one match: confirmed starters and substitutes once announced, otherwise a predicted starting XI with a confidence score per player.",
         "annotations": {
           "title": "Get match lineups",
           "readOnlyHint": true,
@@ -119,7 +119,7 @@
       {
         "name": "get_match_incidents",
         "title": "Get match incidents",
-        "description": "Get minute-by-minute incidents for a match: goals, yellow/red cards, substitutions, VAR, penalties.",
+        "description": "Only the minute-by-minute timeline of one match: goals, yellow and red cards, substitutions, VAR decisions and penalties.",
         "annotations": {
           "title": "Get match incidents",
           "readOnlyHint": true,
@@ -143,7 +143,7 @@
       {
         "name": "get_match_shotmap",
         "title": "Get match shotmap",
-        "description": "Get the per-shot xG shotmap for a finished or in-play match. Each shot has coordinates, xG, body part, situation, and outcome.",
+        "description": "Only the shots of one finished or in-play match, one row per shot: pitch coordinates, xG, body part, situation and outcome.",
         "annotations": {
           "title": "Get match shotmap",
           "readOnlyHint": true,
@@ -167,7 +167,7 @@
       {
         "name": "get_live_scores",
         "title": "Get live scores",
-        "description": "All football matches currently in play with real-time scores, incidents, and live statistics.",
+        "description": "Every football match in play right now: score, minute, incidents and live statistics. Takes no filters.",
         "annotations": {
           "title": "Get live scores",
           "readOnlyHint": true,
@@ -522,7 +522,7 @@
       {
         "name": "get_predictions",
         "title": "Get predictions",
-        "description": "CatBoost ML predictions for upcoming matches: win probabilities, expected goals, BTTS, over/under, recommended bets.",
+        "description": "Pre-match forecasts for many matches at once, filterable by team, league, season and upcoming or past: home/draw/away, expected goals, over/under 1.5, 2.5 and 3.5, BTTS, most likely score, draw-no-bet and corners probabilities. Produced by a Dixon-Coles goals model blended with the de-vigged market consensus.",
         "annotations": {
           "title": "Get predictions",
           "readOnlyHint": true,
@@ -571,7 +571,7 @@
       {
         "name": "compare_odds",
         "title": "Compare odds",
-        "description": "Compare betting odds from every bookmaker we carry for a match. Each row carries decimal_odds, previous_decimal_odds (so you can see movement without fetching history), is_max_quote (true if the row was flagged as best price for its outcome), implied_probability (1/decimal), and movement (SHORTENING / DRIFTING / empty).",
+        "description": "Every bookmaker's price for every market of ONE match, one row per bookmaker and outcome: decimal_odds, previous_decimal_odds, is_max_quote (best price for that outcome), implied_probability (1/decimal) and movement (SHORTENING, DRIFTING or empty). The in-depth view of a single fixture.",
         "annotations": {
           "title": "Compare odds",
           "readOnlyHint": true,
@@ -599,7 +599,7 @@
       {
         "name": "get_best_odds",
         "title": "Get best odds",
-        "description": "Best available decimal odds per outcome across all bookmakers for upcoming matches.",
+        "description": "Only the single best decimal price per outcome across all bookmakers, for MANY upcoming matches at once, filterable by league and days ahead. No per-bookmaker breakdown.",
         "annotations": {
           "title": "Get best odds",
           "readOnlyHint": true,
@@ -628,7 +628,7 @@
       {
         "name": "list_bookmakers",
         "title": "List bookmakers",
-        "description": "List all bookmakers currently observed in the price feed (slug + display name + country).",
+        "description": "Reference list of the bookmakers we observe: slug, display name and country. Contains no prices.",
         "annotations": {
           "title": "List bookmakers",
           "readOnlyHint": true,
@@ -644,7 +644,7 @@
       {
         "name": "get_polymarket_odds",
         "title": "Get polymarket odds",
-        "description": "Polymarket prediction market prices: 1X2, O/U, BTTS, halftime, handicaps, exact scores. Probabilities 0-1.",
+        "description": "Prices from the Polymarket prediction market, not from bookmakers, for one match: 1X2, over/under, BTTS, half-time, handicaps and exact scores, as probabilities from 0 to 1.",
         "annotations": {
           "title": "Get polymarket odds",
           "readOnlyHint": true,
