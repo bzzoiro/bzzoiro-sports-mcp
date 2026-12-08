@@ -1,5 +1,7 @@
 # Bzzoiro Sports Data MCP
 
+[![Bzzoiro Sports Data MCP server](https://glama.ai/mcp/servers/bzzoiro/bzzoiro-sports-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bzzoiro/bzzoiro-sports-mcp)
+
 MCP server for [Bzzoiro Sports Data](https://sports.bzzoiro.com): live
 scores, fixtures, lineups, shot-level xG, player and team stats, standings,
 predictions and bookmaker odds, as tools for Claude and any MCP client.
@@ -246,6 +248,12 @@ Every tool is read-only (`readOnlyHint: true`): nothing you call changes data.
 | `get_horse` | Horse profile with last 10 runs |
 | `get_jockey` | Jockey profile with last 10 rides |
 | `next_to_jump` | Races starting in the next 30 minutes, all countries |
+
+## Try it on Glama
+
+Our [Glama listing](https://glama.ai/mcp/servers/bzzoiro/bzzoiro-sports-mcp) lets you
+browse every tool and its quality score, and test the server online with the
+[MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
 
 ## Links
 
