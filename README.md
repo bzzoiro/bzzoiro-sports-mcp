@@ -1,13 +1,21 @@
 # Bzzoiro Sports Data MCP
 
-Remote [Model Context Protocol](https://modelcontextprotocol.io) servers for
-[Bzzoiro Sports Data](https://sports.bzzoiro.com): live scores, fixtures,
-lineups, shot-level xG, player and team stats, standings, predictions and
-bookmaker odds, as tools for Claude and any MCP client.
+MCP server for [Bzzoiro Sports Data](https://sports.bzzoiro.com): live
+scores, fixtures, lineups, shot-level xG, player and team stats, standings,
+predictions and bookmaker odds, as tools for Claude and any MCP client.
+**Needs:** a free Bzzoiro Sports Data account and its API key (football is
+free; other sports need the Sports Addon). No other service to run.
 
-The servers are hosted by us. There is nothing to install: add the URL to your
-client and sign in. This repository documents them; the full tool definitions,
-with input schemas, are in [`tools.json`](tools.json).
+Two ways to use it:
+
+- **Remote (recommended):** add `https://sports.bzzoiro.com/mcp` to your client
+  and sign in with OAuth. Nothing to install.
+- **Local (stdio):** this repository's `bzzoiro-sports-mcp` command, for clients
+  that only run local servers. It forwards every MCP message to the hosted
+  server with your key, so it always has the current tools. Pure Python
+  standard library, no dependencies.
+
+The full tool definitions, with input schemas, are in [`tools.json`](tools.json).
 
 ## Endpoints
 
@@ -48,6 +56,42 @@ project to give every MCP client there the football server:
 ```
 
 **Any other client:** streamable HTTP at the URLs above.
+
+## Install the local server (stdio)
+
+Requires Python 3.9+. With [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx --from git+https://github.com/bzzoiro/bzzoiro-sports-mcp bzzoiro-sports-mcp
+```
+
+or with pip:
+
+```bash
+pip install git+https://github.com/bzzoiro/bzzoiro-sports-mcp
+bzzoiro-sports-mcp
+```
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "bzzoiro-sports": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/bzzoiro/bzzoiro-sports-mcp", "bzzoiro-sports-mcp"],
+      "env": {"BSD_API_KEY": "YOUR_API_KEY"}
+    }
+  }
+}
+```
+
+### Environment variables
+
+| Variable | Required | Default | Meaning |
+|---|---|---|---|
+| `BSD_API_KEY` | yes | – | Your API key, from your account at [sports.bzzoiro.com](https://sports.bzzoiro.com) |
+| `BSD_MCP_URL` | no | `https://sports.bzzoiro.com/mcp` | Endpoint to use, e.g. `https://sports.bzzoiro.com/tennis/mcp` for tennis |
 
 ## Authentication
 
