@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bzzoiro-sports": {
+      "type": "http",
+      "url": "https://sports.bzzoiro.com/mcp"
+    }
+  }
+}

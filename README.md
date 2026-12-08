@@ -36,6 +36,17 @@ connector → paste `https://sports.bzzoiro.com/mcp` → sign in.
 claude mcp add --transport http bzzoiro https://sports.bzzoiro.com/mcp
 ```
 
+**Project config (`.mcp.json`):** this repository ships one; copy it into your
+project to give every MCP client there the football server:
+
+```json
+{
+  "mcpServers": {
+    "bzzoiro-sports": {"type": "http", "url": "https://sports.bzzoiro.com/mcp"}
+  }
+}
+```
+
 **Any other client:** streamable HTTP at the URLs above.
 
 ## Authentication
