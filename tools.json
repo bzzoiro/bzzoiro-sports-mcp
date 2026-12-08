@@ -1,0 +1,2680 @@
+{
+  "Football": {
+    "url": "https://sports.bzzoiro.com/mcp",
+    "plan": "Free",
+    "tools": [
+      {
+        "name": "search_matches",
+        "title": "Search matches",
+        "description": "Search football matches by team, league, date range, or status. Returns matches with scores, odds, and basic info.",
+        "annotations": {
+          "title": "Search matches",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "team": {
+              "type": "string",
+              "description": "Team name (partial match)"
+            },
+            "league": {
+              "type": "integer",
+              "description": "League ID"
+            },
+            "date_from": {
+              "type": "string",
+              "description": "Start date YYYY-MM-DD"
+            },
+            "date_to": {
+              "type": "string",
+              "description": "End date YYYY-MM-DD"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "notstarted",
+                "inprogress",
+                "finished"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "get_match_detail",
+        "title": "Get match detail",
+        "description": "Get full details for one match: lineups (confirmed or predicted), incidents (goals/cards/subs), live stats (possession, shots, xG), odds, predictions, head-to-head, team form, AI-generated match preview (Twitter-style writeup with form/H2H/lineup/picks summary, available for fixtures in the next 24h), and a social feed of up to 20 recent tweets + highlight videos linked to the fixture.",
+        "annotations": {
+          "title": "Get match detail",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "integer",
+              "description": "Event ID"
+            }
+          },
+          "required": [
+            "event_id"
+          ]
+        }
+      },
+      {
+        "name": "get_match_h2h",
+        "title": "Get match H2H",
+        "description": "Get head-to-head record between the two teams in a match: total meetings, wins/draws, goals, win rates, and a list of recent results. Returns zeros if no history is indexed.",
+        "annotations": {
+          "title": "Get match H2H",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "integer",
+              "description": "Event ID"
+            }
+          },
+          "required": [
+            "event_id"
+          ]
+        }
+      },
+      {
+        "name": "get_match_lineups",
+        "title": "Get match lineups",
+        "description": "Get lineups for a match. Confirmed starters + substitutes if available, otherwise AI-predicted starting XI with confidence scores.",
+        "annotations": {
+          "title": "Get match lineups",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "integer",
+              "description": "Event ID"
+            }
+          },
+          "required": [
+            "event_id"
+          ]
+        }
+      },
+      {
+        "name": "get_match_incidents",
+        "title": "Get match incidents",
+        "description": "Get minute-by-minute incidents for a match: goals, yellow/red cards, substitutions, VAR, penalties.",
+        "annotations": {
+          "title": "Get match incidents",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "integer",
+              "description": "Event ID"
+            }
+          },
+          "required": [
+            "event_id"
+          ]
+        }
+      },
+      {
+        "name": "get_match_shotmap",
+        "title": "Get match shotmap",
+        "description": "Get the per-shot xG shotmap for a finished or in-play match. Each shot has coordinates, xG, body part, situation, and outcome.",
+        "annotations": {
+          "title": "Get match shotmap",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "integer",
+              "description": "Event ID"
+            }
+          },
+          "required": [
+            "event_id"
+          ]
+        }
+      },
+      {
+        "name": "get_live_scores",
+        "title": "Get live scores",
+        "description": "All football matches currently in play with real-time scores, incidents, and live statistics.",
+        "annotations": {
+          "title": "Get live scores",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "search_teams",
+        "title": "Search teams",
+        "description": "Search football teams by country or league.",
+        "annotations": {
+          "title": "Search teams",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "country": {
+              "type": "string",
+              "description": "Country name"
+            },
+            "league": {
+              "type": "integer",
+              "description": "League ID"
+            }
+          }
+        }
+      },
+      {
+        "name": "get_team_detail",
+        "title": "Get team detail",
+        "description": "Get a team profile including current coach and the latest 20 social items (tweets + highlight videos) linked to the club.",
+        "annotations": {
+          "title": "Get team detail",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "team_id": {
+              "type": "integer",
+              "description": "Team ID"
+            }
+          },
+          "required": [
+            "team_id"
+          ]
+        }
+      },
+      {
+        "name": "get_team_fixtures",
+        "title": "Get team fixtures",
+        "description": "Get upcoming and recent matches for a team.",
+        "annotations": {
+          "title": "Get team fixtures",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "team_id": {
+              "type": "integer",
+              "description": "Team ID"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "notstarted",
+                "finished"
+              ]
+            }
+          },
+          "required": [
+            "team_id"
+          ]
+        }
+      },
+      {
+        "name": "get_team_squad",
+        "title": "Get team squad",
+        "description": "Get all current players (squad) of a team, each with their availability (available / injured / doubtful / suspended), the reason and the expected return date. Answers \"who is injured at this club\" without a second call.",
+        "annotations": {
+          "title": "Get team squad",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "team_id": {
+              "type": "integer",
+              "description": "Team ID"
+            }
+          },
+          "required": [
+            "team_id"
+          ]
+        }
+      },
+      {
+        "name": "list_venues",
+        "title": "List venues",
+        "description": "List football venues (stadiums/arenas) with city, country, capacity, and the team that plays home there. Filter by country, city, or minimum capacity.",
+        "annotations": {
+          "title": "List venues",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "country": {
+              "type": "string",
+              "description": "Country (substring, case-insensitive)"
+            },
+            "city": {
+              "type": "string",
+              "description": "City (substring, case-insensitive)"
+            },
+            "min_capacity": {
+              "type": "integer",
+              "description": "Minimum seating capacity"
+            }
+          }
+        }
+      },
+      {
+        "name": "get_venue",
+        "title": "Get venue",
+        "description": "Get a venue (stadium) by ID with its home team.",
+        "annotations": {
+          "title": "Get venue",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "venue_id": {
+              "type": "integer",
+              "description": "Venue ID"
+            }
+          },
+          "required": [
+            "venue_id"
+          ]
+        }
+      },
+      {
+        "name": "search_players",
+        "title": "Search players",
+        "description": "Search football players by name, team, nationality, or position.",
+        "annotations": {
+          "title": "Search players",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "search": {
+              "type": "string",
+              "description": "Player name"
+            },
+            "team": {
+              "type": "integer",
+              "description": "Team ID"
+            },
+            "nationality": {
+              "type": "string"
+            },
+            "position": {
+              "type": "string",
+              "enum": [
+                "G",
+                "D",
+                "M",
+                "F"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "get_player_detail",
+        "title": "Get player detail",
+        "description": "Get full player profile: bio, market value, current team, national team, transfers history, skill attributes (attacking/technical/tactical/defending/creativity 0-100), strengths and weaknesses. Also includes scouting data where available: rating (0–200 ability score), potential label, injury_risk label, and wage_eur_annual.",
+        "annotations": {
+          "title": "Get player detail",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "player_id": {
+              "type": "integer",
+              "description": "Player ID"
+            }
+          },
+          "required": [
+            "player_id"
+          ]
+        }
+      },
+      {
+        "name": "get_player_market_value",
+        "title": "Get player market value",
+        "description": "Market value history of a player in EUR: one point each time the value changed, oldest first (from December 2025, refreshed weekly). Use it for \"how has X's value evolved?\".",
+        "annotations": {
+          "title": "Get player market value",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "player_id": {
+              "type": "integer",
+              "description": "Player ID"
+            }
+          },
+          "required": [
+            "player_id"
+          ]
+        }
+      },
+      {
+        "name": "get_player_stats",
+        "title": "Get player stats",
+        "description": "Get per-match player statistics (goals, xG, assists, passes, tackles, rating, ai_points) plus bsd_rating, our own 3-10 match rating, with bsd_rating_breakdown by category (passing, attacking, duels, defending, goalkeeping, possession, discipline, team). Filter by player and/or event.",
+        "annotations": {
+          "title": "Get player stats",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "player": {
+              "type": "integer",
+              "description": "Player ID"
+            },
+            "event": {
+              "type": "integer",
+              "description": "Event ID"
+            },
+            "team": {
+              "type": "integer",
+              "description": "Team ID"
+            }
+          }
+        }
+      },
+      {
+        "name": "list_leagues",
+        "title": "List leagues",
+        "description": "List all 34 football leagues with current season info.",
+        "annotations": {
+          "title": "List leagues",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "get_standings",
+        "title": "Get standings",
+        "description": "Get league standings: points, W/D/L, goals, xG, form, and the qualification or relegation zone each position sits in. Marks teams currently playing live.",
+        "annotations": {
+          "title": "Get standings",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "league_id": {
+              "type": "integer",
+              "description": "League ID"
+            },
+            "season": {
+              "type": "integer",
+              "description": "Season ID (optional, defaults to current)"
+            }
+          },
+          "required": [
+            "league_id"
+          ]
+        }
+      },
+      {
+        "name": "get_season_projections",
+        "title": "Get season projections",
+        "description": "Season projections for a league: 10,000 simulations of the rest of the season give each team's probability of finishing first (the title), of each zone (Champions League, relegation, promotion…), of every final position, and expected points. Use it for \"title odds\", \"relegation chances\", \"who finishes top 4\".",
+        "annotations": {
+          "title": "Get season projections",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "league_id": {
+              "type": "integer",
+              "description": "League ID"
+            }
+          },
+          "required": [
+            "league_id"
+          ]
+        }
+      },
+      {
+        "name": "get_predictions",
+        "title": "Get predictions",
+        "description": "CatBoost ML predictions for upcoming matches: win probabilities, expected goals, BTTS, over/under, recommended bets.",
+        "annotations": {
+          "title": "Get predictions",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "league": {
+              "type": "integer",
+              "description": "Filter by league ID (use list_leagues to resolve)."
+            },
+            "team": {
+              "type": "integer",
+              "description": "Filter by team ID — returns predictions where the team plays home or away."
+            },
+            "season": {
+              "type": "integer",
+              "description": "Filter by season ID (use list_seasons to resolve)."
+            },
+            "upcoming": {
+              "type": "boolean",
+              "description": "true = upcoming matches only (default); false = past matches."
+            },
+            "date_from": {
+              "type": "string",
+              "description": "ISO-8601 UTC lower bound on kick-off time (e.g. \"2025-08-01\" or \"2025-08-01T18:00:00Z\"). Overrides upcoming filter."
+            },
+            "date_to": {
+              "type": "string",
+              "description": "ISO-8601 UTC upper bound on kick-off time. Overrides upcoming filter."
+            },
+            "min_confidence": {
+              "type": "number",
+              "description": "Minimum model confidence (0–1). Omit to return all confidence levels."
+            },
+            "recommended": {
+              "type": "boolean",
+              "description": "true = only predictions with at least one market flagged as recommended; false = none recommended."
+            }
+          }
+        }
+      },
+      {
+        "name": "compare_odds",
+        "title": "Compare odds",
+        "description": "Compare betting odds from every bookmaker we carry for a match. Each row carries decimal_odds, previous_decimal_odds (so you can see movement without fetching history), is_max_quote (true if the row was flagged as best price for its outcome), implied_probability (1/decimal), and movement (SHORTENING / DRIFTING / empty).",
+        "annotations": {
+          "title": "Compare odds",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event": {
+              "type": "integer",
+              "description": "BSD internal event ID. Use get_events or search_events to find it — do NOT pass external provider IDs."
+            },
+            "market": {
+              "type": "string",
+              "description": "Market: 1x2, over_under_05, over_under_15, over_under_25, over_under_35, btts, double_chance, draw_no_bet, european_handicap (3-way whole-number handicap; the line is home-relative, so +2 means the home team starts two goals up, and it is returned in the line field), asian_handicap (2-way, no draw; same home-relative line but fractional lines are quoted too, and the push field says what happens to the stake if the adjusted result lands on the line: none on half lines, full on whole lines, half on quarter lines)"
+            }
+          },
+          "required": [
+            "event"
+          ]
+        }
+      },
+      {
+        "name": "get_best_odds",
+        "title": "Get best odds",
+        "description": "Best available decimal odds per outcome across all bookmakers for upcoming matches.",
+        "annotations": {
+          "title": "Get best odds",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "market": {
+              "type": "string",
+              "description": "Market: 1x2, over_under_05, over_under_15, over_under_25, over_under_35, btts, double_chance, draw_no_bet, european_handicap (3-way whole-number handicap; the line is home-relative, so +2 means the home team starts two goals up, and it is returned in the line field), asian_handicap (2-way, no draw; same home-relative line but fractional lines are quoted too, and the push field says what happens to the stake if the adjusted result lands on the line: none on half lines, full on whole lines, half on quarter lines)"
+            },
+            "league": {
+              "type": "integer",
+              "description": "League ID"
+            },
+            "days": {
+              "type": "integer",
+              "description": "Days ahead (default 3, max 7)"
+            }
+          }
+        }
+      },
+      {
+        "name": "list_bookmakers",
+        "title": "List bookmakers",
+        "description": "List all bookmakers currently observed in the price feed (slug + display name + country).",
+        "annotations": {
+          "title": "List bookmakers",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "get_polymarket_odds",
+        "title": "Get polymarket odds",
+        "description": "Polymarket prediction market prices: 1X2, O/U, BTTS, halftime, handicaps, exact scores. Probabilities 0-1.",
+        "annotations": {
+          "title": "Get polymarket odds",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event": {
+              "type": "integer",
+              "description": "Event ID"
+            },
+            "league": {
+              "type": "integer",
+              "description": "League ID"
+            }
+          }
+        }
+      },
+      {
+        "name": "search_managers",
+        "title": "Search managers",
+        "description": "Search head coaches by name, tactical profile, or team. Returns formation preferences and aggregated stats.",
+        "annotations": {
+          "title": "Search managers",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "search": {
+              "type": "string",
+              "description": "Manager name"
+            },
+            "team_id": {
+              "type": "integer",
+              "description": "Find manager of a specific team"
+            },
+            "league": {
+              "type": "integer",
+              "description": "League ID"
+            },
+            "profile": {
+              "type": "string",
+              "enum": [
+                "attacking",
+                "defensive",
+                "balanced"
+              ]
+            },
+            "team_style": {
+              "type": "string",
+              "enum": [
+                "hard",
+                "soft",
+                "neutral"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "get_manager_detail",
+        "title": "Get manager detail",
+        "description": "Get full manager profile: tactical fingerprint, preferred formations, pressing intensity (0-1), defensive line (low/mid/high), top tactical styles (ranked), win rate, avg goals/xG, discipline, career.",
+        "annotations": {
+          "title": "Get manager detail",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "manager_id": {
+              "type": "integer",
+              "description": "Manager ID"
+            }
+          },
+          "required": [
+            "manager_id"
+          ]
+        }
+      },
+      {
+        "name": "list_seasons",
+        "title": "List seasons",
+        "description": "List seasons per league (e.g. 2024/25 Premier League) with start/end dates and current flag.",
+        "annotations": {
+          "title": "List seasons",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "league": {
+              "type": "integer",
+              "description": "Filter by league ID"
+            },
+            "current": {
+              "type": "boolean",
+              "description": "Only return current seasons"
+            }
+          }
+        }
+      },
+      {
+        "name": "get_season",
+        "title": "Get season",
+        "description": "Get a single season by ID with league info and date range.",
+        "annotations": {
+          "title": "Get season",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "season_id": {
+              "type": "integer",
+              "description": "Season ID"
+            }
+          },
+          "required": [
+            "season_id"
+          ]
+        }
+      },
+      {
+        "name": "list_referees",
+        "title": "List referees",
+        "description": "List referees with career stats (games, yellow/red cards) and per-match aggregates (goals, fouls, cards). Filter by league or name.",
+        "annotations": {
+          "title": "List referees",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "league": {
+              "type": "integer",
+              "description": "Filter by league ID"
+            },
+            "name": {
+              "type": "string",
+              "description": "Case-insensitive partial name match"
+            }
+          }
+        }
+      },
+      {
+        "name": "list_social_items",
+        "title": "List social items",
+        "description": "List social items (official club tweets, YouTube match-highlight videos, and editorial news articles) linked to teams, events, players or managers. Ordered newest first.",
+        "annotations": {
+          "title": "List social items",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "team": {
+              "type": "integer",
+              "description": "Filter by team ID"
+            },
+            "event": {
+              "type": "integer",
+              "description": "Filter by event ID"
+            },
+            "player": {
+              "type": "integer",
+              "description": "Filter by player ID"
+            },
+            "manager": {
+              "type": "integer",
+              "description": "Filter by manager ID"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "tweet",
+                "video",
+                "news"
+              ],
+              "description": "Item type"
+            },
+            "since": {
+              "type": "string",
+              "description": "ISO date — only items on/after"
+            }
+          }
+        }
+      },
+      {
+        "name": "list_tv_channels",
+        "title": "List TV channels",
+        "description": "List official TV broadcast channels per country. Only licensed rights-holders — no pirate streams. Filter by ISO-2 country code or search by name.",
+        "annotations": {
+          "title": "List TV channels",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "country": {
+              "type": "string",
+              "description": "ISO-2 country code (e.g. PT, ES, GB)"
+            },
+            "search": {
+              "type": "string",
+              "description": "Case-insensitive partial match on channel name"
+            }
+          }
+        }
+      },
+      {
+        "name": "list_broadcasts",
+        "title": "List broadcasts",
+        "description": "List event-to-channel broadcast mappings — which licensed TV channel shows which match, in which country, at what time. Only official rights-holders are surfaced. Filter by event, country, channel, league, or event date range. With no date filter you get the upcoming week (kick-off from 3 hours ago to 7 days out), oldest first; pass date_from to reach past fixtures. Listings are usually published about a week before kick-off, so a match further out legitimately has no channel yet.",
+        "annotations": {
+          "title": "List broadcasts",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event": {
+              "type": "integer",
+              "description": "Filter by event ID"
+            },
+            "country": {
+              "type": "string",
+              "description": "ISO-2 country code (e.g. PT, ES, GB)"
+            },
+            "channel": {
+              "type": "integer",
+              "description": "Filter by internal TVChannel ID (from list_tv_channels)"
+            },
+            "league": {
+              "type": "integer",
+              "description": "Filter by league ID"
+            },
+            "date_from": {
+              "type": "string",
+              "description": "Event date >= YYYY-MM-DD. Setting either date bound disables the default one-week window."
+            },
+            "date_to": {
+              "type": "string",
+              "description": "Event date <= YYYY-MM-DD. Setting either date bound disables the default one-week window."
+            }
+          }
+        }
+      },
+      {
+        "name": "get_money",
+        "title": "Get money",
+        "description": "Weight of Money for one match: how much money is actually matched on each selection, its share of that market, the price attached to it and the implied probability. This is money flow, not a prediction — a selection holding most of the money is not a selection that usually wins. Requires the Weight of Money subscription; returns 402 with a subscribe link otherwise. Football only.",
+        "annotations": {
+          "title": "Get money",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "integer",
+              "description": "BSD event ID (same id as get_match_detail)"
+            }
+          },
+          "required": [
+            "event_id"
+          ]
+        }
+      },
+      {
+        "name": "get_money_history",
+        "title": "Get money history",
+        "description": "How the money split on a match moved over time — the series behind the current numbers, oldest first. In-play fixtures are sampled every 15 seconds and prematch every 60. A row exists only where the numbers changed, so gaps mean nothing moved, not missing data. Requires the Weight of Money subscription.",
+        "annotations": {
+          "title": "Get money history",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "integer",
+              "description": "BSD event ID"
+            },
+            "market": {
+              "type": "string",
+              "description": "Restrict to one market code, e.g. 1X2_HOME_FT or OU_2.5_OVER_FT. Omit for all."
+            }
+          },
+          "required": [
+            "event_id"
+          ]
+        }
+      },
+      {
+        "name": "list_money_movers",
+        "title": "List money movers",
+        "description": "Selections across all covered matches where the share of money and the price-implied probability disagree most. `divergence` is share minus implied, in points; positive means more money is on it than the price implies. Descriptive only — this has not been shown to predict results, and the implied probability still carries the book margin. Requires the Weight of Money subscription.",
+        "annotations": {
+          "title": "List money movers",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "min_volume": {
+              "type": "number",
+              "description": "Skip markets thinner than this (default 5000 EUR)"
+            },
+            "min_divergence": {
+              "type": "number",
+              "description": "Minimum absolute divergence in points (default 10)"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "live",
+                "upcoming",
+                "finished"
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Max rows, default 25, cap 100"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "Tennis": {
+    "url": "https://sports.bzzoiro.com/tennis/mcp",
+    "plan": "Sports Addon",
+    "tools": [
+      {
+        "name": "list_tournaments",
+        "title": "List tournaments",
+        "description": "List active tennis tournaments. Filter by circuit (ATP/WTA) or category.",
+        "annotations": {
+          "title": "List tournaments",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "circuit": {
+              "type": "string",
+              "enum": [
+                "ATP",
+                "WTA"
+              ],
+              "description": "Filter by tour"
+            },
+            "category": {
+              "type": "string",
+              "description": "grand_slam, masters_1000, atp_500, wta_1000, etc."
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      {
+        "name": "list_players",
+        "title": "List players",
+        "description": "List tennis players. Filter by gender or country.",
+        "annotations": {
+          "title": "List players",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "gender": {
+              "type": "string",
+              "enum": [
+                "M",
+                "F"
+              ]
+            },
+            "country_code": {
+              "type": "string",
+              "description": "ISO 3166-1 alpha-2"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      {
+        "name": "search_players",
+        "title": "Search players",
+        "description": "Search tennis players by name fragment.",
+        "annotations": {
+          "title": "Search players",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "list_matches",
+        "title": "List matches",
+        "description": "List tennis matches by status and date window.",
+        "annotations": {
+          "title": "List matches",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "scheduled",
+                "live",
+                "finished",
+                "walkover"
+              ]
+            },
+            "days": {
+              "type": "integer",
+              "default": 7,
+              "description": "Date window from now"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      {
+        "name": "get_match",
+        "title": "Get match",
+        "description": "Get tennis match details by ID.",
+        "annotations": {
+          "title": "Get match",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "get_match_h2h",
+        "title": "Get match H2H",
+        "description": "Head-to-head record and last 5 matches for each player in a tennis match.",
+        "annotations": {
+          "title": "Get match H2H",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "Match ID"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "get_match_win_probability",
+        "title": "Get match win probability",
+        "description": "Live win probability for a tennis singles match: the current chance each player wins, fair (no-margin) decimal odds, and the timeline of how it moved with the score. available=false when the match was never tracked live.",
+        "annotations": {
+          "title": "Get match win probability",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "Match ID"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "get_predictions",
+        "title": "Get predictions",
+        "description": "List tennis match predictions for upcoming matches.",
+        "annotations": {
+          "title": "Get predictions",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "type": "integer",
+              "default": 7
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      {
+        "name": "get_rankings",
+        "title": "Get rankings",
+        "description": "Latest ATP or WTA rankings.",
+        "annotations": {
+          "title": "Get rankings",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "circuit": {
+              "type": "string",
+              "enum": [
+                "ATP",
+                "WTA"
+              ],
+              "default": "ATP"
+            },
+            "top": {
+              "type": "integer",
+              "default": 50,
+              "maximum": 200
+            }
+          }
+        }
+      }
+    ]
+  },
+  "CS2": {
+    "url": "https://sports.bzzoiro.com/csgo/mcp",
+    "plan": "Sports Addon",
+    "tools": [
+      {
+        "name": "list_tournaments",
+        "title": "List tournaments",
+        "description": "List active CS2 tournaments (ESL Pro League, BLAST, IEM, etc.).",
+        "annotations": {
+          "title": "List tournaments",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      {
+        "name": "list_teams",
+        "title": "List teams",
+        "description": "List CS2 teams. Filter by country code.",
+        "annotations": {
+          "title": "List teams",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "country_code": {
+              "type": "string",
+              "description": "ISO 3166-1 alpha-2"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      {
+        "name": "search_teams",
+        "title": "Search teams",
+        "description": "Search CS2 teams by name fragment.",
+        "annotations": {
+          "title": "Search teams",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "search_players",
+        "title": "Search players",
+        "description": "Search CS2 players by nickname.",
+        "annotations": {
+          "title": "Search players",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "list_matches",
+        "title": "List matches",
+        "description": "List CS2 matches by status and date window. Each match carries home_elo_before / away_elo_before: the ELO each side held going into it.",
+        "annotations": {
+          "title": "List matches",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "notstarted",
+                "inprogress",
+                "finished"
+              ]
+            },
+            "days": {
+              "type": "integer",
+              "default": 7
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      {
+        "name": "get_match",
+        "title": "Get match",
+        "description": "Get CS2 match details by ID, with each side's ELO going into the match. maps is always empty: per-map results are not collected.",
+        "annotations": {
+          "title": "Get match",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "get_predictions",
+        "title": "Get predictions",
+        "description": "List CS2 match predictions for upcoming matches.",
+        "annotations": {
+          "title": "Get predictions",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "type": "integer",
+              "default": 7
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      {
+        "name": "get_team",
+        "title": "Get team",
+        "description": "Get CS2 team profile: ELO rating, win rate, recent form (W/L), map pool winrates, and round winrate stats.",
+        "annotations": {
+          "title": "Get team",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "Team ID"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "get_player",
+        "title": "Get player",
+        "description": "Get CS2 player profile with career averages: KD, damage, headshot %, opening kills, AWP usage, clutch rounds.",
+        "annotations": {
+          "title": "Get player",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "Player ID"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "get_tournament",
+        "title": "Get tournament",
+        "description": "Get CS2 tournament detail with live, upcoming, and recent results.",
+        "annotations": {
+          "title": "Get tournament",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "Tournament ID"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    ]
+  },
+  "Darts": {
+    "url": "https://sports.bzzoiro.com/darts/mcp",
+    "plan": "Sports Addon",
+    "tools": [
+      {
+        "name": "list_tournaments",
+        "title": "List tournaments",
+        "description": "List active darts tournaments.",
+        "annotations": {
+          "title": "List tournaments",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "list_players",
+        "title": "List players",
+        "description": "List darts players sorted by ELO.",
+        "annotations": {
+          "title": "List players",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "country_code": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "search_players",
+        "title": "Search players",
+        "description": "Search darts players by name.",
+        "annotations": {
+          "title": "Search players",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "list_matches",
+        "title": "List matches",
+        "description": "List darts matches by status and date.",
+        "annotations": {
+          "title": "List matches",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string"
+            },
+            "days": {
+              "type": "integer",
+              "default": 7
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "get_match",
+        "title": "Get match",
+        "description": "Darts match details by ID.",
+        "annotations": {
+          "title": "Get match",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "get_predictions",
+        "title": "Get predictions",
+        "description": "Upcoming darts match predictions.",
+        "annotations": {
+          "title": "Get predictions",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "type": "integer",
+              "default": 7
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "get_rankings",
+        "title": "Get rankings",
+        "description": "Latest darts rankings (PDC, ProTour, etc.).",
+        "annotations": {
+          "title": "Get rankings",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "default": "PDC"
+            },
+            "top": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        }
+      }
+    ]
+  },
+  "Hockey": {
+    "url": "https://sports.bzzoiro.com/hockey/mcp",
+    "plan": "Sports Addon",
+    "tools": [
+      {
+        "name": "list_leagues",
+        "title": "List leagues",
+        "description": "List active hockey leagues (NHL, KHL, SHL, etc.).",
+        "annotations": {
+          "title": "List leagues",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "list_teams",
+        "title": "List teams",
+        "description": "List hockey teams sorted by ELO.",
+        "annotations": {
+          "title": "List teams",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "country_code": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "search_teams",
+        "title": "Search teams",
+        "description": "Search hockey teams by name.",
+        "annotations": {
+          "title": "Search teams",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "list_matches",
+        "title": "List matches",
+        "description": "List hockey matches by status and date.",
+        "annotations": {
+          "title": "List matches",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string"
+            },
+            "days": {
+              "type": "integer",
+              "default": 7
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "get_match",
+        "title": "Get match",
+        "description": "Hockey match details by ID.",
+        "annotations": {
+          "title": "Get match",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "get_predictions",
+        "title": "Get predictions",
+        "description": "Upcoming hockey match predictions.",
+        "annotations": {
+          "title": "Get predictions",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "type": "integer",
+              "default": 7
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      }
+    ]
+  },
+  "Basketball": {
+    "url": "https://sports.bzzoiro.com/basketball/mcp",
+    "plan": "Sports Addon",
+    "tools": [
+      {
+        "name": "list_leagues",
+        "title": "List leagues",
+        "description": "List active basketball leagues (NBA, EuroLeague, ACB, Lega A, BBL, Eurocup).",
+        "annotations": {
+          "title": "List leagues",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "list_teams",
+        "title": "List teams",
+        "description": "List basketball teams sorted by ELO.",
+        "annotations": {
+          "title": "List teams",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "country_code": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "search_teams",
+        "title": "Search teams",
+        "description": "Search basketball teams by name.",
+        "annotations": {
+          "title": "Search teams",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "list_events",
+        "title": "List events",
+        "description": "List basketball events by status and date window.",
+        "annotations": {
+          "title": "List events",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string"
+            },
+            "days": {
+              "type": "integer",
+              "default": 7
+            },
+            "league": {
+              "type": "integer"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "get_event",
+        "title": "Get event",
+        "description": "Basketball event details (incl. periods + prediction).",
+        "annotations": {
+          "title": "Get event",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "get_predictions",
+        "title": "Get predictions",
+        "description": "Upcoming basketball ELO predictions sorted by confidence.",
+        "annotations": {
+          "title": "Get predictions",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "type": "integer",
+              "default": 7
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "search_players",
+        "title": "Search players",
+        "description": "Search basketball players by name.",
+        "annotations": {
+          "title": "Search players",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "get_player",
+        "title": "Get player",
+        "description": "Basketball player detail with season averages (ppg/rpg/apg, etc.).",
+        "annotations": {
+          "title": "Get player",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "get_box_score",
+        "title": "Get box score",
+        "description": "Per-player box score for a finished basketball event.",
+        "annotations": {
+          "title": "Get box score",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "event_id"
+          ]
+        }
+      },
+      {
+        "name": "get_team_stats",
+        "title": "Get team stats",
+        "description": "Team-level scoring/rebound/lead breakdown for a finished basketball event.",
+        "annotations": {
+          "title": "Get team stats",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "event_id"
+          ]
+        }
+      },
+      {
+        "name": "get_pregame",
+        "title": "Get pregame",
+        "description": "Pre-game bundle for a scheduled basketball event: head coaches, venue, season standings, form streaks, players to watch.",
+        "annotations": {
+          "title": "Get pregame",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "event_id"
+          ]
+        }
+      },
+      {
+        "name": "get_standings",
+        "title": "Get standings",
+        "description": "League standings table for a basketball league.",
+        "annotations": {
+          "title": "Get standings",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "league_id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "league_id"
+          ]
+        }
+      }
+    ]
+  },
+  "Padel": {
+    "url": "https://sports.bzzoiro.com/padel/mcp",
+    "plan": "Sports Addon",
+    "tools": [
+      {
+        "name": "list_tournaments",
+        "title": "List tournaments",
+        "description": "List padel tournaments. Filter by circuit name or gender.",
+        "annotations": {
+          "title": "List tournaments",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "description": "Circuit, e.g. \"Cupra FIP Tour\""
+            },
+            "gender": {
+              "type": "string",
+              "enum": [
+                "M",
+                "F"
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "default": 30
+            }
+          }
+        }
+      },
+      {
+        "name": "list_pairs",
+        "title": "List pairs",
+        "description": "List padel pairs, best Elo first. In padel the pair is the competing unit, so ratings belong to the partnership.",
+        "annotations": {
+          "title": "List pairs",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "default": 30
+            }
+          }
+        }
+      },
+      {
+        "name": "search_pairs",
+        "title": "Search pairs",
+        "description": "Find a pair by name, e.g. \"Lebron\".",
+        "annotations": {
+          "title": "Search pairs",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "search_players",
+        "title": "Search players",
+        "description": "Find a padel player by name, with the pairs they play in.",
+        "annotations": {
+          "title": "Search players",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "list_matches",
+        "title": "List matches",
+        "description": "List padel matches. Filter by status, tournament or pair.",
+        "annotations": {
+          "title": "List matches",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "scheduled",
+                "live",
+                "finished"
+              ]
+            },
+            "tournament_id": {
+              "type": "integer"
+            },
+            "pair_id": {
+              "type": "integer"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 30
+            }
+          }
+        }
+      },
+      {
+        "name": "get_match",
+        "title": "Get match",
+        "description": "One padel match with both pairs, their players, the set scores and, for matches still to be played, win probabilities and score probabilities.",
+        "annotations": {
+          "title": "Get match",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "match_id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "match_id"
+          ]
+        }
+      },
+      {
+        "name": "get_pair",
+        "title": "Get pair",
+        "description": "One pair: its two players, Elo, record and recent matches.",
+        "annotations": {
+          "title": "Get pair",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "pair_id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "pair_id"
+          ]
+        }
+      }
+    ]
+  },
+  "Horse racing": {
+    "url": "https://sports.bzzoiro.com/horseracing/mcp",
+    "plan": "Sports Addon",
+    "tools": [
+      {
+        "name": "list_meetings",
+        "title": "List meetings",
+        "description": "List horse racing meetings. Filter by date, country, or track.",
+        "annotations": {
+          "title": "List meetings",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "description": "YYYY-MM-DD. Default: today."
+            },
+            "country": {
+              "type": "string",
+              "description": "ISO code (gb, ie, fr, us)."
+            },
+            "track_id": {
+              "type": "integer"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      {
+        "name": "list_races",
+        "title": "List races",
+        "description": "List races. Filter by date, meeting, status. Default: today.",
+        "annotations": {
+          "title": "List races",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "description": "YYYY-MM-DD. Default: today."
+            },
+            "meeting_id": {
+              "type": "integer"
+            },
+            "status": {
+              "type": "string",
+              "description": "race_stage value, case-insensitive (WEIGHEDIN/DORMANT/OFF/RESULT/FINISHED/ABANDONED/RACEVOID)."
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      {
+        "name": "get_race",
+        "title": "Get race",
+        "description": "Race details by ID, including all runners (brief).",
+        "annotations": {
+          "title": "Get race",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "list_runners",
+        "title": "List runners",
+        "description": "List all runners for a given race.",
+        "annotations": {
+          "title": "List runners",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "race_id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "race_id"
+          ]
+        }
+      },
+      {
+        "name": "get_runner",
+        "title": "Get runner",
+        "description": "Full runner details (commentary, current odds, SP, stats).",
+        "annotations": {
+          "title": "Get runner",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "compare_odds",
+        "title": "Compare odds",
+        "description": "Bookmaker odds across all books for a runner.",
+        "annotations": {
+          "title": "Compare odds",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "runner_id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "runner_id"
+          ]
+        }
+      },
+      {
+        "name": "search_horses",
+        "title": "Search horses",
+        "description": "Search horses by name fragment.",
+        "annotations": {
+          "title": "Search horses",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "search_jockeys",
+        "title": "Search jockeys",
+        "description": "Search jockeys by name fragment.",
+        "annotations": {
+          "title": "Search jockeys",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "search_trainers",
+        "title": "Search trainers",
+        "description": "Search trainers by name fragment.",
+        "annotations": {
+          "title": "Search trainers",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "get_horse",
+        "title": "Get horse",
+        "description": "Horse profile with last 10 runs.",
+        "annotations": {
+          "title": "Get horse",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "get_jockey",
+        "title": "Get jockey",
+        "description": "Jockey profile with last 10 rides.",
+        "annotations": {
+          "title": "Get jockey",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "next_to_jump",
+        "title": "Next to jump",
+        "description": "Races starting in the next 30 minutes, all countries.",
+        "annotations": {
+          "title": "Next to jump",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50
+            }
+          }
+        }
+      }
+    ]
+  }
+}
