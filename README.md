@@ -1,6 +1,8 @@
 # Bzzoiro Sports Data MCP
 
 [![Bzzoiro Sports Data MCP server](https://glama.ai/mcp/servers/bzzoiro/bzzoiro-sports-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bzzoiro/bzzoiro-sports-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bzzoiro-bzzoiro-sports-mcp-1b3e0008/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bzzoiro-bzzoiro-sports-mcp-1b3e0008)
+
 
 MCP server for [Bzzoiro Sports Data](https://sports.bzzoiro.com): live
 scores, fixtures, lineups, shot-level xG, player and team stats, standings,
